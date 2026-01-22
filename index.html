@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cooking Nationals 2025</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary-bg: #0a0a0f;
+      --secondary-surface: #1a1a2e;
+      --text-color: #f5f5f5;
+      --primary-action: #e07b39;
+      --secondary-action: #8b5cf6;
+    }
+    
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .font-body {
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(-5deg); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(224, 123, 57, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(224, 123, 57, 0.6); }
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    @keyframes rotateIn {
+      from {
+        opacity: 0;
+        transform: rotate(-10deg) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
+    }
+    
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes slideInFromTop {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes borderGlow {
+      0%, 100% { border-color: rgba(224, 123, 57, 0.5); }
+      50% { border-color: rgba(139, 92, 246, 0.8); }
+    }
+    
+    @keyframes textGlow {
+      0%, 100% { text-shadow: 0 0 10px rgba(224, 123, 57, 0.5); }
+      50% { text-shadow: 0 0 20px rgba(224, 123, 57, 0.8), 0 0 30px rgba(139, 92, 246, 0.5); }
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    @keyframes ripple {
+      0% { transform: scale(1); opacity: 0.5; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .animate-float-reverse {
+      animation: floatReverse 5s ease-in-out infinite;
+    }
+    
+    .animate-float-delay {
+      animation: float 7s ease-in-out infinite;
+      animation-delay: 1s;
+    }
+    
+    .animate-pulse-glow {
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+    
+    .animate-shimmer {
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      background-size: 200% 100%;
+      animation: shimmer 3s infinite;
+    }
+    
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .animate-fade-in-left {
+      animation: fadeInLeft 0.8s ease-out forwards;
+    }
+    
+    .animate-fade-in-right {
+      animation: fadeInRight 0.8s ease-out forwards;
+    }
+    
+    .animate-scale-in {
+      animation: scaleIn 0.6s ease-out forwards;
+    }
+    
+    .animate-rotate-in {
+      animation: rotateIn 0.8s ease-out forwards;
+    }
+    
+    .animate-bounce-in {
+      animation: bounceIn 0.8s ease-out forwards;
+    }
+    
+    .animate-slide-in-top {
+      animation: slideInFromTop 0.7s ease-out forwards;
+    }
+    
+    .animate-border-glow {
+      animation: borderGlow 4s ease-in-out infinite;
+    }
+    
+    .animate-text-glow {
+      animation: textGlow 3s ease-in-out infinite;
+    }
+    
+    .animate-gradient {
+      background-size: 200% 200%;
+      animation: gradientShift 8s ease infinite;
+    }
+    
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+    .delay-700 { animation-delay: 0.7s; }
+    .delay-800 { animation-delay: 0.8s; }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(224, 123, 57, 0.2);
+    }
+    
+    .recipe-card {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .recipe-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.5s;
+    }
+    
+    .recipe-card:hover::before {
+      left: 100%;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #e07b39, #8b5cf6, #e07b39);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 4s ease infinite;
+    }
+    
+    .hero-gradient {
+      background: radial-gradient(ellipse at top, #1a1a2e 0%, #0a0a0f 50%, #0a0a0f 100%);
+    }
+    
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #e07b39, #8b5cf6, #e07b39, transparent);
+      animation: gradientShift 6s ease infinite;
+      background-size: 200% 100%;
+    }
+    
+    .nutrition-badge {
+      transition: all 0.3s ease;
+    }
+    
+    .nutrition-badge:hover {
+      transform: scale(1.1);
+    }
+    
+    .scroll-indicator {
+      animation: float 2s ease-in-out infinite;
+    }
+    
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    
+    .nav-link {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #e07b39, #8b5cf6);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .emoji-float {
+      display: inline-block;
+      animation: float 4s ease-in-out infinite;
+    }
+    
+    .step-number {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e07b39, #8b5cf6);
+      color: white;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    
+    .glass-effect {
+      background: rgba(26, 26, 46, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .glow-border {
+      border: 2px solid transparent;
+      background: linear-gradient(#1a1a2e, #1a1a2e) padding-box,
+                  linear-gradient(135deg, #e07b39, #8b5cf6) border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #0a0a0f;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #e07b39, #8b5cf6);
+      border-radius: 5px;
+    }
+    
+    .opacity-0 {
+      opacity: 0;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body" style="background-color: var(--primary-bg); color: var(--text-color);">
+  <div id="app-wrapper" class="w-full h-full overflow-auto"><!-- Floating Decorative Elements -->
+   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="particle animate-float" style="top: 10%; left: 5%; font-size: 3rem; opacity: 0.3;">
+     🍳
+    </div>
+    <div class="particle animate-float-reverse" style="top: 20%; right: 10%; font-size: 2.5rem; opacity: 0.25;">
+     🥘
+    </div>
+    <div class="particle animate-float-delay" style="top: 40%; left: 8%; font-size: 2rem; opacity: 0.2;">
+     🌿
+    </div>
+    <div class="particle animate-float" style="top: 60%; right: 5%; font-size: 2.5rem; opacity: 0.25;">
+     🧆
+    </div>
+    <div class="particle animate-float-reverse" style="top: 75%; left: 3%; font-size: 2rem; opacity: 0.2;">
+     🫓
+    </div>
+    <div class="particle animate-float-delay" style="top: 85%; right: 12%; font-size: 2.5rem; opacity: 0.25;">
+     🍇
+    </div>
+    <div class="particle animate-float" style="top: 30%; right: 3%; font-size: 1.5rem; opacity: 0.15;">
+     ✨
+    </div>
+    <div class="particle animate-float-reverse" style="top: 50%; left: 2%; font-size: 1.5rem; opacity: 0.15;">
+     ✨
+    </div>
+   </div><!-- Navigation -->
+   <nav class="fixed top-0 left-0 right-0 z-50 glass-effect animate-slide-in-top">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3"><span class="text-2xl sm:text-3xl emoji-float">👨‍🍳</span> <span class="font-display text-base sm:text-xl font-bold gradient-text">Cooking Nationals</span>
+      </div><button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg" style="background-color: var(--secondary-surface);">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+       </svg></button>
+      <div class="hidden md:flex items-center gap-8"><a href="#home" class="nav-link text-sm font-medium hover:text-orange-400 transition-colors">Home</a> <a href="#about" class="nav-link text-sm font-medium hover:text-orange-400 transition-colors">About</a> <a href="#menu" class="nav-link text-sm font-medium hover:text-orange-400 transition-colors">Menu</a> <a href="#recipes" class="nav-link text-sm font-medium hover:text-orange-400 transition-colors">Recipes</a> <a href="#nutrition" class="nav-link text-sm font-medium hover:text-orange-400 transition-colors">Nutrition</a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Mobile Menu -->
+   <div id="mobile-menu" class="fixed inset-0 z-40 transform translate-x-full transition-transform duration-300 md:hidden">
+    <div class="absolute inset-0" style="background-color: rgba(10, 10, 15, 0.95); backdrop-filter: blur(10px);">
+     <div class="flex flex-col items-center justify-center h-full gap-8"><a href="#home" class="mobile-nav-link text-2xl font-medium transition-colors">Home</a> <a href="#about" class="mobile-nav-link text-2xl font-medium transition-colors">About</a> <a href="#menu" class="mobile-nav-link text-2xl font-medium transition-colors">Menu</a> <a href="#recipes" class="mobile-nav-link text-2xl font-medium transition-colors">Recipes</a> <a href="#nutrition" class="mobile-nav-link text-2xl font-medium transition-colors">Nutrition</a>
+     </div>
+    </div>
+   </div><!-- Hero Section -->
+   <section id="home" class="hero-gradient relative min-h-screen flex items-center justify-center px-4 sm:px-6 pt-20">
+    <div class="absolute inset-0 overflow-hidden">
+     <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-orange-500 rounded-full filter blur-3xl opacity-10 animate-float"></div>
+     <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500 rounded-full filter blur-3xl opacity-10 animate-float-reverse"></div>
+    </div>
+    <div class="relative z-10 text-center max-w-5xl mx-auto">
+     <div class="animate-bounce-in mb-4 sm:mb-6"><span class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl">🏆</span>
+     </div>
+     <h1 id="main-title" class="font-display text-3xl sm:text-4xl md:text-6xl lg:text-8xl font-bold mb-4 sm:mb-6 animate-fade-in-up px-2"><span class="gradient-text animate-text-glow">National Level</span> <br><span style="color: var(--text-color);">Cooking Tournament</span></h1>
+     <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 mb-6 sm:mb-8 animate-fade-in-up delay-200 px-4">A Culinary Journey Through Middle Eastern Flavors</p>
+     <div class="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 mb-8 sm:mb-12 animate-fade-in-up delay-300 px-4">
+      <div class="glass-effect px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm sm:text-base"><span class="text-orange-400 font-semibold">Presented by:</span> <span id="school-name" class="ml-2">Mayoor School, Ajmer</span>
+      </div>
+      <div class="glass-effect px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm sm:text-base"><span class="text-purple-400 font-semibold">Venue:</span> <span id="venue-name" class="ml-2">Heritage Girls School</span>
+      </div>
+     </div><a href="#menu" class="inline-flex items-center gap-3 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg transition-all duration-300 hover:scale-105 animate-pulse-glow animate-fade-in-up delay-400" style="background: linear-gradient(135deg, #e07b39, #8b5cf6);"> <span>Explore Our Menu</span> <span>→</span> </a>
+     <div class="mt-12 sm:mt-16 scroll-indicator">
+      <div class="flex flex-col items-center gap-2 text-gray-400"><span class="text-xs sm:text-sm">Scroll to discover</span>
+       <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+       </svg>
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 relative">
+    <div class="section-divider mb-12 sm:mb-20"></div>
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12 sm:mb-16 opacity-0 animate-fade-in-up" style="animation-delay: 0.1s; animation-fill-mode: forwards;"><span class="inline-block px-4 py-2 rounded-full text-xs sm:text-sm font-medium mb-3 sm:mb-4" style="background-color: var(--secondary-surface); color: var(--primary-action);"> About The Tournament </span>
+      <h2 class="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 px-2">A Celebration of <span class="gradient-text">Culinary Excellence</span></h2>
+      <p class="text-gray-400 text-sm sm:text-base md:text-lg max-w-3xl mx-auto px-4">Experience the art of Middle Eastern cuisine as we present traditional recipes with modern nutritional awareness. This national-level competition showcases the perfect blend of taste, tradition, and health.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+      <div class="glass-effect rounded-2xl p-6 sm:p-8 card-hover opacity-0 animate-fade-in-left" style="animation-delay: 0.2s; animation-fill-mode: forwards;">
+       <div class="text-4xl sm:text-5xl mb-3 sm:mb-4 emoji-float">
+        🎓
+       </div>
+       <h3 class="font-display text-xl sm:text-2xl font-bold mb-2 sm:mb-3" style="color: var(--primary-action);">Representing</h3>
+       <p class="text-gray-300 text-base sm:text-lg">Mayoor School, Ajmer</p>
+       <p class="text-gray-500 text-sm sm:text-base mt-2">Bringing culinary passion and creativity to the national stage</p>
+      </div>
+      <div class="glass-effect rounded-2xl p-6 sm:p-8 card-hover opacity-0 animate-fade-in-up" style="animation-delay: 0.3s; animation-fill-mode: forwards;">
+       <div class="text-4xl sm:text-5xl mb-3 sm:mb-4 emoji-float" style="animation-delay: 0.5s;">
+        📍
+       </div>
+       <h3 class="font-display text-xl sm:text-2xl font-bold mb-2 sm:mb-3" style="color: var(--secondary-action);">Venue</h3>
+       <p class="text-gray-300 text-base sm:text-lg">Heritage Girls School</p>
+       <p class="text-gray-500 text-sm sm:text-base mt-2">A prestigious setting for culinary competition</p>
+      </div>
+      <div class="glass-effect rounded-2xl p-6 sm:p-8 card-hover opacity-0 animate-fade-in-right" style="animation-delay: 0.4s; animation-fill-mode: forwards;">
+       <div class="text-4xl sm:text-5xl mb-3 sm:mb-4 emoji-float" style="animation-delay: 1s;">
+        🍽️
+       </div>
+       <h3 class="font-display text-xl sm:text-2xl font-bold mb-2 sm:mb-3" style="color: var(--primary-action);">Theme</h3>
+       <p class="text-gray-300 text-base sm:text-lg">Middle Eastern Cuisine</p>
+       <p class="text-gray-500 text-sm sm:text-base mt-2">Authentic recipes with a nutritious twist</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Menu Showcase -->
+   <section id="menu" class="py-16 sm:py-24 px-4 sm:px-6" style="background-color: var(--secondary-surface);">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12 sm:mb-16 opacity-0 animate-fade-in-up" style="animation-delay: 0.1s; animation-fill-mode: forwards;"><span class="inline-block px-4 py-2 rounded-full text-xs sm:text-sm font-medium mb-3 sm:mb-4" style="background-color: var(--primary-bg); color: var(--secondary-action);"> Our Signature Dishes </span>
+      <h2 class="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 px-2">The Complete <span class="gradient-text">Menu</span></h2>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"><!-- Hummus + Falafel + Pita -->
+      <div class="recipe-card glow-border rounded-3xl p-6 sm:p-8 card-hover opacity-0 animate-scale-in" style="animation-delay: 0.2s; animation-fill-mode: forwards; background-color: var(--secondary-surface);">
+       <div class="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6"><span class="text-4xl sm:text-5xl">🧆</span>
+        <div><span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #22c55e; color: white;">Traditional</span>
+         <h3 class="font-display text-lg sm:text-xl font-bold mt-2">Hummus + Falafel + Pita</h3>
+        </div>
+       </div>
+       <p class="text-gray-400 text-sm sm:text-base mb-4 sm:mb-6">2 falafel, ¼ cup hummus, 1 medium pita</p>
+       <div class="space-y-2 sm:space-y-3">
+        <div class="flex items-center justify-between p-2 sm:p-3 rounded-xl text-sm sm:text-base" style="background-color: var(--primary-bg);"><span>🔥 Calories</span> <span class="font-bold" style="color: var(--primary-action);">380–450 kcal</span>
+        </div>
+        <div class="flex items-center justify-between p-2 sm:p-3 rounded-xl text-sm sm:text-base" style="background-color: var(--primary-bg);"><span>💪 Protein</span> <span class="font-bold" style="color: var(--secondary-action);">12–16 g</span>
+        </div>
+        <div class="flex items-center justify-between p-2 sm:p-3 rounded-xl text-sm sm:text-base" style="background-color: var(--primary-bg);"><span>🥑 Fat</span> <span class="font-bold text-yellow-400">18–22 g</span>
+        </div>
+        <div class="flex items-center justify-between p-2 sm:p-3 rounded-xl text-sm sm:text-base" style="background-color: var(--primary-bg);"><span>🍞 Carbs</span> <span class="font-bold text-blue-400">40–48 g</span>
+        </div>
+        <div class="flex items-center justify-between p-2 sm:p-3 rounded-xl text-sm sm:text-base" style="background-color: var(--primary-bg);"><span>🌾 Fiber</span> <span class="font-bold text-green-400">7–10 g</span>
+        </div>
+       </div>
+      </div><!-- Ragi Pita + Garlic Chutney -->
+      <div class="recipe-card glow-border rounded-3xl p-6 sm:p-8 card-hover opacity-0 animate-scale-in" style="animation-delay: 0.3s; animation-fill-mode: forwards; background-color: var(--secondary-surface);">
+       <div class="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6"><span class="text-4xl sm:text-5xl">🫓</span>
+        <div><span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #22c55e; color: white;">Healthy</span>
+         <h3 class="font-display text-lg sm:text-xl font-bold mt-2">Ragi Pita + Garlic Chutney</h3>
+        </div>
+       </div>
+       <p class="text-gray-400 text-sm sm:text-base mb-4 sm:mb-6">1 medium ragi pita + 2 tbsp chutney</p>
+       <div class="space-y-2 sm:space-y-3">
+        <div class="flex items-center justify-between p-2 sm:p-3 rounded-xl text-sm sm:text-base" style="background-color: var(--primary-bg);"><span>🔥 Calories</span> <span class="font-bold" style="color: var(--primary-action);">180–240 kcal</span>
+        </div>
+        <div class="flex items-center justify-between p-2 sm:p-3 rounded-xl text-sm sm:text-base" style="background-color: var(--primary-bg);"><span>💪 Protein</span> <span class="font-bold" style="color: var(--secondary-action);">4–6 g</span>
+        </div>
+        <div class="flex items-center justify-between p-2 sm:p-3 rounded-xl text-sm sm:text-base" style="background-color: var(--primary-bg);"><span>🥑 Fat</span> <span class="font-bold text-yellow-400">6–10 g</span>
+        </div>
+        <div class="flex items-center justify-between p-2 sm:p-3 rounded-xl text-sm sm:text-base" style="background-color: var(--primary-bg);"><span>🍞 Carbs</span> <span class="font-bold text-blue-400">30–35 g</span>
+        </div>
+        <div class="flex items-center justify-between p-2 sm:p-3 rounded-xl text-sm sm:text-base" style="background-color: var(--primary-bg);"><span>🌾 Fiber</span> <span class="font-bold text-green-400">5–7 g</span>
+        </div>
+       </div>
+      </div><!-- Falafel Balls -->
+      <div class="recipe-card glow-border rounded-3xl p-6 sm:p-8 card-hover opacity-0 animate-scale-in" style="animation-delay: 0.4s; animation-fill-mode: forwards; background-color: var(--secondary-surface);">
+       <div class="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6"><span class="text-4xl sm:text-5xl">🥙</span>
+        <div><span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #f59e0b; color: white;">Energy</span>
+         <h3 class="font-display text-lg sm:text-xl font-bold mt-2">Jalab / Falafel Balls</h3>
+        </div>
+       </div>
+       <p class="text-gray-400 text-sm sm:text-base mb-4 sm:mb-6">6-8 pieces deep fried chickpea fritters</p>
+       <div class="space-y-2 sm:space-y-3">
+        <div class="flex items-center justify-between p-2 sm:p-3 rounded-xl text-sm sm:text-base" style="background-color: var(--primary-bg);"><span>🔥 Calories</span> <span class="font-bold" style="color: var(--primary-action);">260–330 kcal</span>
+        </div>
+        <div class="flex items-center justify-between p-2 sm:p-3 rounded-xl text-sm sm:text-base" style="background-color: var(--primary-bg);"><span>💪 Protein</span> <span class="font-bold" style="color: var(--secondary-action);">8–11 g</span>
+        </div>
+        <div class="flex items-center justify-between p-2 sm:p-3 rounded-xl text-sm sm:text-base" style="background-color: var(--primary-bg);"><span>🥑 Fat</span> <span class="font-bold text-yellow-400">14–18 g</span>
+        </div>
+        <div class="flex items-center justify-between p-2 sm:p-3 rounded-xl text-sm sm:text-base" style="background-color: var(--primary-bg);"><span>🍞 Carbs</span> <span class="font-bold text-blue-400">22–28 g</span>
+        </div>
+        <div class="flex items-center justify-between p-2 sm:p-3 rounded-xl text-sm sm:text-base" style="background-color: var(--primary-bg);"><span>🌾 Fiber</span> <span class="font-bold text-green-400">5–7 g</span>
+        </div>
+       </div>
+       <div class="mt-3 sm:mt-4 p-2 sm:p-3 rounded-xl bg-yellow-500/10 border border-yellow-500/30"><span class="text-yellow-400 text-xs sm:text-sm">⚠️ Fried — moderate portions recommended</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Nutrition Highlights -->
+   <section id="nutrition" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16 opacity-0 animate-fade-in-up" style="animation-delay: 0.1s; animation-fill-mode: forwards;"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background-color: var(--secondary-surface); color: var(--primary-action);"> Health Benefits </span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Nutrition <span class="gradient-text">Highlights</span></h2>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8 mb-16"><!-- Hummus-Falafel-Pita Benefits -->
+      <div class="glass-effect rounded-2xl p-8 opacity-0 animate-fade-in-left" style="animation-delay: 0.2s; animation-fill-mode: forwards;">
+       <h3 class="font-display text-xl font-bold mb-6 flex items-center gap-3"><span class="text-3xl">🧆</span> Hummus-Falafel-Pita</h3>
+       <div class="space-y-4">
+        <div class="flex items-center gap-3 nutrition-badge"><span class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background: linear-gradient(135deg, #22c55e, #16a34a);">✔</span> <span>Plant protein (chickpeas)</span>
+        </div>
+        <div class="flex items-center gap-3 nutrition-badge"><span class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background: linear-gradient(135deg, #22c55e, #16a34a);">✔</span> <span>Healthy fats (olive oil, tahini)</span>
+        </div>
+        <div class="flex items-center gap-3 nutrition-badge"><span class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background: linear-gradient(135deg, #22c55e, #16a34a);">✔</span> <span>Iron &amp; folate</span>
+        </div>
+        <div class="flex items-center gap-3 nutrition-badge"><span class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background: linear-gradient(135deg, #22c55e, #16a34a);">✔</span> <span>Gut-friendly fiber</span>
+        </div>
+       </div>
+      </div><!-- Ragi Pita Benefits -->
+      <div class="glass-effect rounded-2xl p-8 opacity-0 animate-fade-in-up" style="animation-delay: 0.3s; animation-fill-mode: forwards;">
+       <h3 class="font-display text-xl font-bold mb-6 flex items-center gap-3"><span class="text-3xl">🫓</span> Ragi Pita</h3>
+       <div class="space-y-4">
+        <div class="flex items-center gap-3 nutrition-badge"><span class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">⭐</span> <span>High calcium (ragi)</span>
+        </div>
+        <div class="flex items-center gap-3 nutrition-badge"><span class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background: linear-gradient(135deg, #22c55e, #16a34a);">✔</span> <span>Good for digestion</span>
+        </div>
+        <div class="flex items-center gap-3 nutrition-badge"><span class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background: linear-gradient(135deg, #22c55e, #16a34a);">✔</span> <span>Slow-release carbs</span>
+        </div>
+        <div class="flex items-center gap-3 nutrition-badge"><span class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background: linear-gradient(135deg, #22c55e, #16a34a);">✔</span> <span>Iron-rich grain</span>
+        </div>
+       </div>
+      </div><!-- Falafel Benefits -->
+      <div class="glass-effect rounded-2xl p-8 opacity-0 animate-fade-in-right" style="animation-delay: 0.4s; animation-fill-mode: forwards;">
+       <h3 class="font-display text-xl font-bold mb-6 flex items-center gap-3"><span class="text-3xl">🥙</span> Falafel Balls</h3>
+       <div class="space-y-4">
+        <div class="flex items-center gap-3 nutrition-badge"><span class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background: linear-gradient(135deg, #22c55e, #16a34a);">✔</span> <span>Plant protein</span>
+        </div>
+        <div class="flex items-center gap-3 nutrition-badge"><span class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background: linear-gradient(135deg, #22c55e, #16a34a);">✔</span> <span>High fiber content</span>
+        </div>
+        <div class="flex items-center gap-3 nutrition-badge"><span class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background: linear-gradient(135deg, #f59e0b, #d97706);">⚡</span> <span>Energy boosting</span>
+        </div>
+       </div>
+      </div>
+     </div><!-- Competition Board Summary -->
+     <div class="glow-border rounded-3xl p-8 md:p-12 opacity-0 animate-scale-in" style="animation-delay: 0.5s; animation-fill-mode: forwards; background-color: var(--secondary-surface);">
+      <h3 class="font-display text-2xl md:text-3xl font-bold mb-8 text-center">🏆 Competition Board <span class="gradient-text">Summary</span></h3>
+      <div class="space-y-6">
+       <div class="p-6 rounded-2xl card-hover" style="background-color: var(--primary-bg);">
+        <div class="flex items-start gap-4"><span class="text-3xl">🧆</span>
+         <div>
+          <h4 class="font-bold text-lg mb-2" style="color: var(--primary-action);">Hummus–Falafel–Pita</h4>
+          <p class="text-gray-300">Balanced plant-protein platter rich in fiber and healthy fats.</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6 rounded-2xl card-hover" style="background-color: var(--primary-bg);">
+        <div class="flex items-start gap-4"><span class="text-3xl">🫓</span>
+         <div>
+          <h4 class="font-bold text-lg mb-2" style="color: var(--secondary-action);">Ragi Pita with Garlic Chutney</h4>
+          <p class="text-gray-300">Calcium-rich, high-fiber millet bread with probiotic potential when paired with dips.</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6 rounded-2xl card-hover" style="background-color: var(--primary-bg);">
+        <div class="flex items-start gap-4"><span class="text-3xl">🥙</span>
+         <div>
+          <h4 class="font-bold text-lg mb-2" style="color: var(--primary-action);">Jalab (Falafel)</h4>
+          <p class="text-gray-300">Protein-packed chickpea fritters providing energy and fiber.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Recipes Section -->
+   <section id="recipes" class="py-24 px-6" style="background-color: var(--secondary-surface);">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16 opacity-0 animate-fade-in-up" style="animation-delay: 0.1s; animation-fill-mode: forwards;"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background-color: var(--primary-bg); color: var(--secondary-action);"> Step by Step </span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Complete <span class="gradient-text">Recipes</span></h2>
+     </div><!-- Recipe 1: Baba Ganoush -->
+     <div class="mb-12 glass-effect rounded-3xl p-8 md:p-10 opacity-0 animate-fade-in-left" style="animation-delay: 0.2s; animation-fill-mode: forwards;">
+      <div class="flex items-center gap-4 mb-8"><span class="text-5xl">🍆</span>
+       <div>
+        <h3 class="font-display text-2xl md:text-3xl font-bold">Baba Ganoush</h3>
+        <p class="text-gray-400">Smoky Eggplant Dip</p>
+       </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+       <div>
+        <h4 class="font-bold text-lg mb-4" style="color: var(--primary-action);">📋 Ingredients</h4>
+        <ul class="space-y-2 text-gray-300">
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Eggplant (baked &amp; peeled)</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> 6-7 garlic cloves</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Lemon juice - 1</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> White pepper - ½ tsp</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Salt to taste</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Tahini</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Olive oil</li>
+        </ul>
+       </div>
+       <div>
+        <h4 class="font-bold text-lg mb-4" style="color: var(--secondary-action);">🎨 Garnish</h4>
+        <ul class="space-y-2 text-gray-300">
+         <li class="flex items-center gap-2"><span style="color: var(--secondary-action);">✦</span> Pomegranate seeds</li>
+         <li class="flex items-center gap-2"><span style="color: var(--secondary-action);">✦</span> Olive oil drizzle</li>
+         <li class="flex items-center gap-2"><span style="color: var(--secondary-action);">✦</span> Paprika sprinkle</li>
+        </ul>
+       </div>
+      </div>
+     </div><!-- Recipe 2: Hummus -->
+     <div class="mb-12 glass-effect rounded-3xl p-8 md:p-10 opacity-0 animate-fade-in-right" style="animation-delay: 0.3s; animation-fill-mode: forwards;">
+      <div class="flex items-center gap-4 mb-8"><span class="text-5xl">🫘</span>
+       <div>
+        <h3 class="font-display text-2xl md:text-3xl font-bold">Hummus</h3>
+        <p class="text-gray-400">Classic Chickpea Dip</p>
+       </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+       <div>
+        <h4 class="font-bold text-lg mb-4" style="color: var(--primary-action);">📋 Ingredients</h4>
+        <ul class="space-y-2 text-gray-300">
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Properly boiled chickpeas - ½ bowl</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> 2 garlic cloves</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Tahini - 4 tablespoon</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Sesame seeds (Til) - 1 tablespoon</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Red sauce - 1 tablespoon</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Curd for mixing</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Salt to taste</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> White pepper to taste</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Cheese slices - 2</li>
+        </ul>
+       </div>
+       <div>
+        <h4 class="font-bold text-lg mb-4" style="color: var(--secondary-action);">🟢 Green Hummus Variation</h4>
+        <ul class="space-y-2 text-gray-300">
+         <li class="flex items-center gap-2"><span style="color: var(--secondary-action);">✦</span> Add Pudina (Mint) or Parsley</li>
+         <li class="flex items-center gap-2"><span style="color: var(--secondary-action);">✦</span> Blend until smooth</li>
+         <li class="flex items-center gap-2"><span style="color: var(--secondary-action);">✦</span> Garnish with fresh mint leaves</li>
+        </ul>
+       </div>
+      </div>
+     </div><!-- Recipe 3: Falafel -->
+     <div class="mb-12 glass-effect rounded-3xl p-8 md:p-10 opacity-0 animate-fade-in-left" style="animation-delay: 0.4s; animation-fill-mode: forwards;">
+      <div class="flex items-center gap-4 mb-8"><span class="text-5xl">🧆</span>
+       <div>
+        <h3 class="font-display text-2xl md:text-3xl font-bold">Falafel</h3>
+        <p class="text-gray-400">Crispy Chickpea Fritters</p>
+       </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+       <div>
+        <h4 class="font-bold text-lg mb-4" style="color: var(--primary-action);">📋 Ingredients</h4>
+        <ul class="space-y-2 text-gray-300">
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Soaked chickpeas - 1 bowl</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Onion - 1</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Garlic - 15 cloves</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Green chilli - 1</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Parsley</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Tahini - 3 tablespoon</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Sesame seeds (Til) - 2 tablespoon</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Baking soda - ¼ + ⅛ teaspoon</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Salt to taste</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Red chilli</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Water - 1 teaspoon</li>
+        </ul>
+       </div>
+       <div>
+        <h4 class="font-bold text-lg mb-4" style="color: var(--secondary-action);">👨‍🍳 Method</h4>
+        <div class="space-y-3">
+         <div class="flex items-start gap-3"><span class="step-number text-sm">1</span> <span class="text-gray-300">Grind soaked chickpeas with onion, garlic, and green chilli</span>
+         </div>
+         <div class="flex items-start gap-3"><span class="step-number text-sm">2</span> <span class="text-gray-300">Add parsley, tahini, and sesame seeds</span>
+         </div>
+         <div class="flex items-start gap-3"><span class="step-number text-sm">3</span> <span class="text-gray-300">Mix in baking soda, salt, and red chilli</span>
+         </div>
+         <div class="flex items-start gap-3"><span class="step-number text-sm">4</span> <span class="text-gray-300">Shape into balls and deep fry until golden</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Recipe 4: Pita Bread -->
+     <div class="mb-12 glass-effect rounded-3xl p-8 md:p-10 opacity-0 animate-fade-in-right" style="animation-delay: 0.5s; animation-fill-mode: forwards;">
+      <div class="flex items-center gap-4 mb-8"><span class="text-5xl">🫓</span>
+       <div>
+        <h3 class="font-display text-2xl md:text-3xl font-bold">Pita Bread</h3>
+        <p class="text-gray-400">Soft Pocket Bread</p>
+       </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+       <div>
+        <h4 class="font-bold text-lg mb-4" style="color: var(--primary-action);">📋 Ingredients</h4>
+        <ul class="space-y-2 text-gray-300">
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Whole wheat flour - 1 bowl</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Salt to taste</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Oil - 3 tablespoon</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Yeast - 1 tsp</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Baking powder - ½ tsp</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Soda - ¼ tsp (use steel spoon)</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Curd - 3 tablespoon</li>
+        </ul>
+       </div>
+       <div>
+        <h4 class="font-bold text-lg mb-4" style="color: var(--secondary-action);">👨‍🍳 Method</h4>
+        <div class="space-y-3">
+         <div class="flex items-start gap-3"><span class="step-number text-sm">1</span> <span class="text-gray-300">Knead like roti dough</span>
+         </div>
+         <div class="flex items-start gap-3"><span class="step-number text-sm">2</span> <span class="text-gray-300">Let it rest for proofing</span>
+         </div>
+         <div class="flex items-start gap-3"><span class="step-number text-sm">3</span> <span class="text-gray-300">Sprinkle black sesame seeds and coriander on top</span>
+         </div>
+         <div class="flex items-start gap-3"><span class="step-number text-sm">4</span> <span class="text-gray-300">Cook on tawa until puffed</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Recipe 5: Jalab Drink -->
+     <div class="glass-effect rounded-3xl p-8 md:p-10 opacity-0 animate-fade-in-left" style="animation-delay: 0.6s; animation-fill-mode: forwards;">
+      <div class="flex items-center gap-4 mb-8"><span class="text-5xl">🍹</span>
+       <div>
+        <h3 class="font-display text-2xl md:text-3xl font-bold">Jalab Drink</h3>
+        <p class="text-gray-400">Refreshing Middle Eastern Beverage</p>
+       </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+       <div>
+        <h4 class="font-bold text-lg mb-4" style="color: var(--primary-action);">📋 Ingredients</h4>
+        <ul class="space-y-2 text-gray-300">
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Grape molasses - 2 tablespoon</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Crushed ice</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Date molasses - 1 tablespoon</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Rosewater - 1 tablespoon</li>
+         <li class="flex items-center gap-2"><span style="color: var(--primary-action);">•</span> Sparkling water</li>
+        </ul>
+       </div>
+       <div>
+        <h4 class="font-bold text-lg mb-4" style="color: var(--secondary-action);">🎨 Garnish</h4>
+        <ul class="space-y-2 text-gray-300">
+         <li class="flex items-center gap-2"><span style="color: var(--secondary-action);">✦</span> Soaked pine nuts</li>
+         <li class="flex items-center gap-2"><span style="color: var(--secondary-action);">✦</span> Golden raisins</li>
+        </ul>
+        <div class="mt-6 p-4 rounded-xl" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(224, 123, 57, 0.2));">
+         <p class="text-sm text-gray-300"><span class="font-bold">Pro Tip:</span> Serve ice cold for the most refreshing experience!</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Cooking Order Section -->
+   <section class="py-24 px-6">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-16 opacity-0 animate-fade-in-up" style="animation-delay: 0.1s; animation-fill-mode: forwards;"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background-color: var(--secondary-surface); color: var(--primary-action);"> Preparation Guide </span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Cooking <span class="gradient-text">Order</span></h2>
+     </div>
+     <div class="relative"><!-- Timeline line -->
+      <div class="absolute left-8 top-0 bottom-0 w-1 rounded-full" style="background: linear-gradient(180deg, #e07b39, #8b5cf6);"></div><!-- Steps -->
+      <div class="space-y-8">
+       <div class="flex items-start gap-6 opacity-0 animate-fade-in-left" style="animation-delay: 0.2s; animation-fill-mode: forwards;">
+        <div class="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold z-10 animate-pulse-glow" style="background: linear-gradient(135deg, #e07b39, #8b5cf6);">
+         1
+        </div>
+        <div class="flex-1 glass-effect rounded-2xl p-6">
+         <h3 class="font-display text-xl font-bold mb-2">Make Bread Crumbs</h3>
+         <p class="text-gray-400">Prepare fresh bread crumbs for coating and texture</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-6 opacity-0 animate-fade-in-left" style="animation-delay: 0.3s; animation-fill-mode: forwards;">
+        <div class="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold z-10" style="background: linear-gradient(135deg, #e07b39, #8b5cf6);">
+         2
+        </div>
+        <div class="flex-1 glass-effect rounded-2xl p-6">
+         <h3 class="font-display text-xl font-bold mb-2">Prepare Baba Ganoush</h3>
+         <p class="text-gray-400">Bake eggplant, blend with garlic, tahini, and seasonings</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-6 opacity-0 animate-fade-in-left" style="animation-delay: 0.4s; animation-fill-mode: forwards;">
+        <div class="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold z-10" style="background: linear-gradient(135deg, #e07b39, #8b5cf6);">
+         3
+        </div>
+        <div class="flex-1 glass-effect rounded-2xl p-6">
+         <h3 class="font-display text-xl font-bold mb-2">Make Hummus</h3>
+         <p class="text-gray-400">Blend chickpeas with tahini, garlic, and spices</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-6 opacity-0 animate-fade-in-left" style="animation-delay: 0.5s; animation-fill-mode: forwards;">
+        <div class="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold z-10" style="background: linear-gradient(135deg, #e07b39, #8b5cf6);">
+         4
+        </div>
+        <div class="flex-1 glass-effect rounded-2xl p-6">
+         <h3 class="font-display text-xl font-bold mb-2">Green Hummus Variation</h3>
+         <p class="text-gray-400">Add mint/parsley for the green version</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-6 opacity-0 animate-fade-in-left" style="animation-delay: 0.6s; animation-fill-mode: forwards;">
+        <div class="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold z-10" style="background: linear-gradient(135deg, #e07b39, #8b5cf6);">
+         5
+        </div>
+        <div class="flex-1 glass-effect rounded-2xl p-6">
+         <h3 class="font-display text-xl font-bold mb-2">Prepare Falafel</h3>
+         <p class="text-gray-400">Shape and fry the chickpea fritters</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-6 opacity-0 animate-fade-in-left" style="animation-delay: 0.7s; animation-fill-mode: forwards;">
+        <div class="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold z-10" style="background: linear-gradient(135deg, #e07b39, #8b5cf6);">
+         6
+        </div>
+        <div class="flex-1 glass-effect rounded-2xl p-6">
+         <h3 class="font-display text-xl font-bold mb-2">Make Pita Bread</h3>
+         <p class="text-gray-400">Knead dough and cook fresh pita</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-6 opacity-0 animate-fade-in-left" style="animation-delay: 0.8s; animation-fill-mode: forwards;">
+        <div class="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold z-10" style="background: linear-gradient(135deg, #e07b39, #8b5cf6);">
+         7
+        </div>
+        <div class="flex-1 glass-effect rounded-2xl p-6">
+         <h3 class="font-display text-xl font-bold mb-2">Prepare Jalab Drink</h3>
+         <p class="text-gray-400">Mix molasses, rosewater, and sparkling water</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-16 px-6" style="background-color: var(--secondary-surface);">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center">
+      <div class="mb-8"><span class="text-6xl emoji-float">🏆</span>
+      </div>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mb-4"><span class="gradient-text">Cooking Nationals 2025</span></h2>
+      <p class="text-gray-400 text-lg mb-8">Mayoor School, Ajmer • Heritage Girls School</p>
+      <div class="section-divider max-w-xs mx-auto mb-8"></div>
+      <p class="text-gray-500 text-sm">Made with 💜 for the love of Middle Eastern cuisine</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: 'National Level Cooking Tournament',
+      school_name: 'Mayoor School, Ajmer',
+      venue_name: 'Heritage Girls School',
+      background_color: '#0a0a0f',
+      secondary_surface: '#1a1a2e',
+      text_color: '#f5f5f5',
+      primary_action: '#e07b39',
+      secondary_action: '#8b5cf6',
+      font_family: 'Playfair Display',
+      font_size: 16
+    };
+    
+    let config = { ...defaultConfig };
+    
+    function applyColors() {
+      document.documentElement.style.setProperty('--primary-bg', config.background_color || defaultConfig.background_color);
+      document.documentElement.style.setProperty('--secondary-surface', config.secondary_surface || defaultConfig.secondary_surface);
+      document.documentElement.style.setProperty('--text-color', config.text_color || defaultConfig.text_color);
+      document.documentElement.style.setProperty('--primary-action', config.primary_action || defaultConfig.primary_action);
+      document.documentElement.style.setProperty('--secondary-action', config.secondary_action || defaultConfig.secondary_action);
+    }
+    
+    function applyFonts() {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      
+      document.querySelectorAll('.font-display').forEach(el => {
+        el.style.fontFamily = `${customFont}, serif`;
+      });
+      
+      document.body.style.fontSize = `${baseSize}px`;
+    }
+    
+    function applyTextContent() {
+      const mainTitle = document.getElementById('main-title');
+      if (mainTitle) {
+        mainTitle.innerHTML = `<span class="gradient-text animate-text-glow">National Level</span><br><span style="color: var(--text-color);">Cooking Tournament</span>`;
+      }
+      
+      const schoolName = document.getElementById('school-name');
+      if (schoolName) {
+        schoolName.textContent = config.school_name || defaultConfig.school_name;
+      }
+      
+      const venueName = document.getElementById('venue-name');
+      if (venueName) {
+        venueName.textContent = config.venue_name || defaultConfig.venue_name;
+      }
+    }
+    
+    async function onConfigChange(newConfig) {
+      config = { ...config, ...newConfig };
+      applyColors();
+      applyFonts();
+      applyTextContent();
+    }
+    
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => {
+              cfg.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => cfg.secondary_surface || defaultConfig.secondary_surface,
+            set: (value) => {
+              cfg.secondary_surface = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_surface: value });
+            }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              cfg.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => cfg.primary_action || defaultConfig.primary_action,
+            set: (value) => {
+              cfg.primary_action = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_action: value });
+            }
+          },
+          {
+            get: () => cfg.secondary_action || defaultConfig.secondary_action,
+            set: (value) => {
+              cfg.secondary_action = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_action: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => cfg.font_family || defaultConfig.font_family,
+          set: (value) => {
+            cfg.font_family = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => cfg.font_size || defaultConfig.font_size,
+          set: (value) => {
+            cfg.font_size = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+    
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['main_title', cfg.main_title || defaultConfig.main_title],
+        ['school_name', cfg.school_name || defaultConfig.school_name],
+        ['venue_name', cfg.venue_name || defaultConfig.venue_name]
+      ]);
+    }
+    
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+    
+    // Initial render
+    applyColors();
+    applyFonts();
+    applyTextContent();
+    
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+        }
+      });
+    }, observerOptions);
+    
+    document.querySelectorAll('.opacity-0').forEach(el => {
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+    
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+          
+          // Close mobile menu if open
+          const mobileMenu = document.getElementById('mobile-menu');
+          if (mobileMenu) {
+            mobileMenu.style.transform = 'translateX(100%)';
+          }
+        }
+      });
+    });
+    
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        if (mobileMenu.style.transform === 'translateX(0%)') {
+          mobileMenu.style.transform = 'translateX(100%)';
+        } else {
+          mobileMenu.style.transform = 'translateX(0%)';
+        }
+      });
+      
+      // Close menu when clicking outside
+      mobileMenu.addEventListener('click', (e) => {
+        if (e.target === mobileMenu || e.target.closest('.mobile-nav-link')) {
+          mobileMenu.style.transform = 'translateX(100%)';
+        }
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c21956e7304c9b2',t:'MTc2OTExMTQ2Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
